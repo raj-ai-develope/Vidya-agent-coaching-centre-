@@ -14,7 +14,7 @@
       --muted: #64748b;
       --success: #16a34a;
       --danger: #dc2626;
-      --border: #e2e8f0;
+      --border: #cbd5e1;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
@@ -40,14 +40,14 @@
     .brand h1 { font-size: 1.2rem; font-weight: 800; }
     .brand p { font-size: 0.82rem; opacity: 0.92; margin-top: 2px; }
     .admin-btn {
-      background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.4);
-      color: #fff;
+      background: #ffffff;
+      color: var(--primary);
+      border: none;
       padding: 8px 14px;
       border-radius: 8px;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
     }
 
     .container { max-width: 920px; margin: 20px auto; padding: 0 15px; }
@@ -55,13 +55,13 @@
       background: var(--card);
       border-radius: 14px;
       padding: 20px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
       margin-bottom: 18px;
     }
-    .section-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 14px; color: var(--primary); }
+    .section-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 14px; color: var(--primary); }
     .field-group { margin-bottom: 14px; }
-    label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; }
+    label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
     select, input, textarea {
       width: 100%;
       padding: 11px 12px;
@@ -76,10 +76,10 @@
 
     .btn {
       display: inline-block;
-      padding: 11px 16px;
+      padding: 12px 16px;
       border: none;
       border-radius: 9px;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -90,13 +90,14 @@
 
     .status-box {
       background: #eff6ff;
-      border: 1px solid #bfdbfe;
+      border: 1px solid #93c5fd;
       color: var(--primary);
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-radius: 8px;
       font-size: 0.88rem;
       font-weight: 600;
       margin-bottom: 14px;
+      line-height: 1.45;
     }
 
     .quiz-meta {
@@ -135,19 +136,19 @@
       margin-bottom: 16px;
     }
     .score-big { font-size: 2rem; font-weight: 800; color: var(--primary); }
-    .review-item { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+    .review-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
     .review-item.correct { border-left: 5px solid var(--success); }
     .review-item.wrong { border-left: 5px solid var(--danger); }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.7);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 14px;
-      z-index: 200;
+      z-index: 999;
     }
     .modal-box {
       background: #fff;
@@ -163,7 +164,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #e2e8f0;
       padding-bottom: 10px;
     }
     .hidden { display: none !important; }
@@ -172,7 +173,7 @@
       justify-content: space-between;
       gap: 10px;
       padding: 9px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #e2e8f0;
       font-size: 0.86rem;
     }
   </style>
@@ -183,14 +184,13 @@
     <div class="header-inner">
       <div class="brand">
         <h1>Vidya Agent Coaching Centre</h1>
-        <p>Director: Raj Sir (Raj Kumar Chaurasia) • Maths PYQ & Model Paper Test</p>
+        <p>Director: Raj Sir (Raj Kumar Chaurasia) • Maths PYQ &amp; Model Paper Test</p>
       </div>
-      <button class="admin-btn" onclick="openAdminModal()">Admin Panel</button>
+      <button type="button" id="openAdminBtn" class="admin-btn">Admin Panel</button>
     </div>
   </header>
 
   <div class="container">
-    <!-- Home Screen: Name -> Class -> Subject (Maths Top) -> Test Mode -->
     <div id="homeScreen" class="card">
       <div class="section-title">टेस्ट विवरण चुनें</div>
 
@@ -201,7 +201,7 @@
 
       <div class="field-group">
         <label for="classSelect">2. कक्षा चुनें (Select Class)</label>
-        <select id="classSelect" onchange="refreshTestOptions()">
+        <select id="classSelect">
           <option value="Class 10">Class 10th</option>
           <option value="Class 9">Class 9th</option>
           <option value="Class 12">Class 12th</option>
@@ -219,7 +219,7 @@
 
       <div class="field-group">
         <label for="subjectSelect">3. विषय चुनें (Mathematics सबसे ऊपर)</label>
-        <select id="subjectSelect" onchange="refreshTestOptions()">
+        <select id="subjectSelect">
           <option value="Mathematics">Mathematics (गणित)</option>
           <option value="Science">Science (विज्ञान)</option>
           <option value="Social Science">Social Science (सामाजिक विज्ञान)</option>
@@ -231,15 +231,18 @@
 
       <div class="field-group">
         <label for="testCategorySelect">4. टेस्ट का प्रकार चुनें (Chapter PYQ या Bihar Board 100 Model Paper)</label>
-        <select id="testCategorySelect" onchange="refreshTestOptions()"></select>
+        <select id="testCategorySelect">
+          <option value="Bihar Board Model Paper (100 Objectives)">Bihar Board Model Paper (100 Objectives)</option>
+          <option value="Chapter 1: Vastavik Sankhyaen - PYQ (30-40 Qs)">Chapter 1: Vastavik Sankhyaen - PYQ (30-40 Qs)</option>
+          <option value="Chapter 2: Bahupad - PYQ (30-40 Qs)">Chapter 2: Bahupad - PYQ (30-40 Qs)</option>
+        </select>
       </div>
 
-      <div id="questionCountInfo" class="status-box"></div>
+      <div id="questionCountInfo" class="status-box">Class 10 | Mathematics | टेस्ट चुनें</div>
 
-      <button class="btn btn-primary" onclick="startQuiz()">टेस्ट शुरू करें (Start Test)</button>
+      <button type="button" id="startQuizBtn" class="btn btn-primary">टेस्ट शुरू करें (Start Test)</button>
     </div>
 
-    <!-- Quiz Screen -->
     <div id="quizScreen" class="card hidden">
       <div class="quiz-meta">
         <span id="quizHeaderInfo"></span>
@@ -248,13 +251,12 @@
       <div class="question-text" id="questionText"></div>
       <div class="options-list" id="optionsList"></div>
       <div class="quiz-nav">
-        <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()">पिछला</button>
-        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">अगला</button>
-        <button class="btn btn-success hidden" id="submitBtn" onclick="submitQuiz()">सबमिट करें</button>
+        <button type="button" class="btn btn-outline" id="prevBtn">पिछला</button>
+        <button type="button" class="btn btn-primary" id="nextBtn">अगला</button>
+        <button type="button" class="btn btn-success hidden" id="submitBtn">सबमिट करें</button>
       </div>
     </div>
 
-    <!-- Result Screen -->
     <div id="resultScreen" class="card hidden">
       <div class="score-banner">
         <div id="resultStudentInfo" style="font-weight:700; margin-bottom:6px;"></div>
@@ -263,7 +265,7 @@
       </div>
       <div class="section-title">उत्तर समीक्षा</div>
       <div id="reviewContainer"></div>
-      <button class="btn btn-primary" style="margin-top:14px;" onclick="goHome()">होम पर जाएं</button>
+      <button type="button" id="goHomeBtn" class="btn btn-primary" style="margin-top:14px;">होम पर जाएं</button>
     </div>
   </div>
 
@@ -272,13 +274,13 @@
     <div class="modal-box">
       <div class="modal-header">
         <h3>Admin Panel - Raj Sir</h3>
-        <button class="btn btn-outline" style="padding:4px 10px;" onclick="closeAdminModal()">✕</button>
+        <button type="button" id="closeAdminBtn" class="btn btn-outline" style="padding:4px 10px;">✕</button>
       </div>
 
       <div id="adminLockView">
         <label for="adminPinInput">Admin PIN दर्ज करें (Default: 1234)</label>
         <input type="password" id="adminPinInput" placeholder="PIN डालें..." />
-        <button class="btn btn-primary" style="margin-top:12px;" onclick="unlockAdmin()">Unlock</button>
+        <button type="button" id="unlockAdminBtn" class="btn btn-primary" style="margin-top:12px;">Unlock</button>
       </div>
 
       <div id="adminDashboardView" class="hidden">
@@ -288,7 +290,7 @@
 
         <div class="grid-2">
           <div class="field-group">
-            <label>कक्षा</label>
+            <label for="adminClass">कक्षा</label>
             <select id="adminClass">
               <option value="Class 10">Class 10</option>
               <option value="Class 9">Class 9</option>
@@ -299,7 +301,7 @@
             </select>
           </div>
           <div class="field-group">
-            <label>विषय</label>
+            <label for="adminSubject">विषय</label>
             <select id="adminSubject">
               <option value="Mathematics">Mathematics</option>
               <option value="Science">Science</option>
@@ -312,25 +314,25 @@
         </div>
 
         <div class="field-group">
-          <label>टेस्ट सेक्शन (Chapter 1–15 PYQ या Bihar Board Model Paper - 100 Qs)</label>
+          <label for="adminCategory">टेस्ट सेक्शन (Chapter 1–15 PYQ या Bihar Board Model Paper - 100 Qs)</label>
           <select id="adminCategory"></select>
         </div>
 
         <div class="field-group">
-          <label>प्रश्न (Question)</label>
+          <label for="adminQuestion">प्रश्न (Question)</label>
           <textarea id="adminQuestion" rows="2" placeholder="प्रश्न लिखें..."></textarea>
         </div>
 
         <div class="grid-2">
-          <div class="field-group"><label>Option A</label><input type="text" id="optA" /></div>
-          <div class="field-group"><label>Option B</label><input type="text" id="optB" /></div>
-          <div class="field-group"><label>Option C</label><input type="text" id="optC" /></div>
-          <div class="field-group"><label>Option D</label><input type="text" id="optD" /></div>
+          <div class="field-group"><label for="optA">Option A</label><input type="text" id="optA" /></div>
+          <div class="field-group"><label for="optB">Option B</label><input type="text" id="optB" /></div>
+          <div class="field-group"><label for="optC">Option C</label><input type="text" id="optC" /></div>
+          <div class="field-group"><label for="optD">Option D</label><input type="text" id="optD" /></div>
         </div>
 
         <div class="grid-2">
           <div class="field-group">
-            <label>सही उत्तर</label>
+            <label for="correctOpt">सही उत्तर</label>
             <select id="correctOpt">
               <option value="0">Option A</option>
               <option value="1">Option B</option>
@@ -339,20 +341,20 @@
             </select>
           </div>
           <div class="field-group">
-            <label>व्याख्या (वैकल्पिक)</label>
+            <label for="optExp">व्याख्या (वैकल्पिक)</label>
             <input type="text" id="optExp" />
           </div>
         </div>
 
-        <button class="btn btn-success" onclick="addQuestion()">+ प्रश्न जोड़ें</button>
+        <button type="button" id="addQuestionBtn" class="btn btn-success">+ प्रश्न जोड़ें</button>
 
-        <hr style="margin:16px 0; border:none; border-top:1px solid var(--border);" />
+        <hr style="margin:16px 0; border:none; border-top:1px solid #e2e8f0;" />
 
-        <button class="btn btn-primary" onclick="exportFullHtml()">📋 पूरा HTML कोड कॉपी करें (Live करने के लिए)</button>
+        <button type="button" id="exportHtmlBtn" class="btn btn-primary">पूरा HTML कोड कॉपी करें (Live करने के लिए)</button>
         <p id="copyStatus" style="color:var(--success); font-weight:700; font-size:0.86rem; margin-top:8px; text-align:center;"></p>
 
         <div class="section-title" style="margin-top:16px;">मौजूदा प्रश्न (<span id="totalQCount">0</span>)</div>
-        <div id="adminQuestionList" style="max-height:200px; overflow-y:auto; border:1px solid var(--border); border-radius:8px;"></div>
+        <div id="adminQuestionList" style="max-height:200px; overflow-y:auto; border:1px solid #e2e8f0; border-radius:8px;"></div>
       </div>
     </div>
   </div>
@@ -360,171 +362,173 @@
   <script id="appDataScript">
     let ADMIN_PIN = "1234";
 
-    const MATHS_CHAPTERS_15 = [
-      "Chapter 1: वास्तविक संख्याएँ (Real Numbers) - PYQ (30-40 Qs)",
-      "Chapter 2: बहुपद (Polynomials) - PYQ (30-40 Qs)",
-      "Chapter 3: दो चर वाले रैखिक समीकरण युग्म - PYQ (30-40 Qs)",
-      "Chapter 4: द्विघात समीकरण (Quadratic Equations) - PYQ (30-40 Qs)",
-      "Chapter 5: समांतर श्रेढ़ियाँ (Arithmetic Progressions) - PYQ (30-40 Qs)",
-      "Chapter 6: त्रिभुज (Triangles) - PYQ (30-40 Qs)",
-      "Chapter 7: निर्देशांक ज्यामिति (Coordinate Geometry) - PYQ (30-40 Qs)",
-      "Chapter 8: त्रिकोणमिति का परिचय (Introduction to Trigonometry) - PYQ (30-40 Qs)",
-      "Chapter 9: त्रिकोणमिति के कुछ अनुप्रयोग - PYQ (30-40 Qs)",
-      "Chapter 10: वृत्त (Circles) - PYQ (30-40 Qs)",
-      "Chapter 11: रचनाएँ / संबंधित क्षेत्र (Constructions & Areas) - PYQ (30-40 Qs)",
-      "Chapter 12: वृत्तों से संबंधित क्षेत्रफल - PYQ (30-40 Qs)",
-      "Chapter 13: पृष्ठीय क्षेत्रफल और आयतन - PYQ (30-40 Qs)",
-      "Chapter 14: सांख्यिकी (Statistics) - PYQ (30-40 Qs)",
-      "Chapter 15: प्रायिकता (Probability) - PYQ (30-40 Qs)"
-    ];
-
     const MODEL_PAPER_100_LABEL = "Bihar Board Model Paper (100 Objectives)";
 
-    // Starter questions across chapters + Model Paper 100 slot
+    const MATHS_CHAPTERS_15 = [
+      "Chapter 1: Vastavik Sankhyaen (Real Numbers) - PYQ (30-40 Qs)",
+      "Chapter 2: Bahupad (Polynomials) - PYQ (30-40 Qs)",
+      "Chapter 3: Do Char Wale Raikhik Samikaran - PYQ (30-40 Qs)",
+      "Chapter 4: Dvighat Samikaran (Quadratic Equations) - PYQ (30-40 Qs)",
+      "Chapter 5: Samantar Shrenhiyan (AP) - PYQ (30-40 Qs)",
+      "Chapter 6: Tribhuj (Triangles) - PYQ (30-40 Qs)",
+      "Chapter 7: Nirdeshank Jyamiti (Coordinate Geometry) - PYQ (30-40 Qs)",
+      "Chapter 8: Trikonmiti Ka Parichay (Trigonometry) - PYQ (30-40 Qs)",
+      "Chapter 9: Trikonmiti Ke Kuchh Anupryog - PYQ (30-40 Qs)",
+      "Chapter 10: Vritt (Circles) - PYQ (30-40 Qs)",
+      "Chapter 11: Rachnayen (Constructions) - PYQ (30-40 Qs)",
+      "Chapter 12: Vritton Se Sambandhit Kshetrafal - PYQ (30-40 Qs)",
+      "Chapter 13: Prishthiy Kshetrafal Aur Ayatan - PYQ (30-40 Qs)",
+      "Chapter 14: Sankhyiki (Statistics) - PYQ (30-40 Qs)",
+      "Chapter 15: Prayikta (Probability) - PYQ (30-40 Qs)"
+    ];
+
     const DEFAULT_QUESTIONS = [
       {
         id: 101,
         cls: "Class 10",
         subject: "Mathematics",
         category: MATHS_CHAPTERS_15[0],
-        q: "निम्नलिखित में कौन अपरिमेय संख्या है?",
-        options: ["√9", "√16", "√5", "√25"],
+        q: "Nimnalikhit mein kaun aparimey sankhya hai?",
+        options: ["sqrt(9)", "sqrt(16)", "sqrt(5)", "sqrt(25)"],
         answer: 2,
-        exp: "√5 का वर्गमूल पूर्ण संख्या नहीं है, इसलिए यह अपरिमेय संख्या है।"
+        exp: "sqrt(5) ka vargamool poorn sankhya nahi hai, isliye yah aparimey sankhya hai."
       },
       {
         id: 102,
         cls: "Class 10",
         subject: "Mathematics",
         category: MATHS_CHAPTERS_15[3],
-        q: "द्विघात समीकरण x² - 5x + 6 = 0 के मूल क्या होंगे?",
+        q: "Dvighat samikaran x^2 - 5x + 6 = 0 ke mool kya honge?",
         options: ["2, 3", "-2, -3", "1, 6", "-1, -6"],
         answer: 0,
-        exp: "(x - 2)(x - 3) = 0 से मूल 2 और 3 प्राप्त होते हैं।"
+        exp: "(x - 2)(x - 3) = 0 se mool 2 aur 3 aate hain."
       },
       {
         id: 103,
         cls: "Class 10",
         subject: "Mathematics",
         category: MODEL_PAPER_100_LABEL,
-        q: "[Model Paper Q1] यदि α और β द्विघात बहुपद x² + 7x + 10 के शून्यक हों, तो (α + β) का मान क्या होगा?",
+        q: "[Model Paper Q1] Yadi alpha aur beta bahupad x^2 + 7x + 10 ke shoonyak hon, to (alpha + beta) ka man kya hoga?",
         options: ["7", "-7", "10", "-10"],
         answer: 1,
-        exp: "शून्यकों का योग α + β = -b/a = -7/1 = -7 होता है।"
+        exp: "Shoonyakon ka yog = -b/a = -7/1 = -7 hota hai."
       }
     ];
   </script>
 
   <script>
-    let questions = [];
-    let currentQuiz = [];
-    let currentIndex = 0;
-    let userAnswers = [];
+    (function () {
+      let questions = [];
+      let currentQuiz = [];
+      let currentIndex = 0;
+      let userAnswers = [];
 
-    function getCategoriesForSubject(subject) {
-      if (subject === "Mathematics") {
-        return [MODEL_PAPER_100_LABEL, ...MATHS_CHAPTERS_15];
-      }
-      return [MODEL_PAPER_100_LABEL, "Chapter 1 - PYQ", "Chapter 2 - PYQ"];
-    }
-
-    function initApp() {
-      const savedQ = localStorage.getItem("vacc_maths_questions_v1");
-      const savedPin = localStorage.getItem("vacc_maths_pin_v1");
-      if (savedPin) ADMIN_PIN = savedPin;
-      if (savedQ) {
-        try { questions = JSON.parse(savedQ); } catch (e) { questions = [...DEFAULT_QUESTIONS]; }
-      } else {
-        questions = [...DEFAULT_QUESTIONS];
-      }
-      populateAdminCategories();
-      refreshTestOptions();
-    }
-
-    function populateAdminCategories() {
-      const sub = document.getElementById("adminSubject").value;
-      const sel = document.getElementById("adminCategory");
-      sel.innerHTML = "";
-      getCategoriesForSubject(sub).forEach(cat => {
-        const opt = document.createElement("option");
-        opt.value = cat;
-        opt.textContent = cat;
-        sel.appendChild(opt);
-      });
-    }
-
-    document.getElementById("adminSubject").addEventListener("change", populateAdminCategories);
-
-    function refreshTestOptions() {
-      const cls = document.getElementById("classSelect").value;
-      const sub = document.getElementById("subjectSelect").value;
-      const catSelect = document.getElementById("testCategorySelect");
-      const prevVal = catSelect.value;
-
-      catSelect.innerHTML = "";
-      getCategoriesForSubject(sub).forEach(cat => {
-        const count = questions.filter(q => q.cls === cls && q.subject === sub && q.category === cat).length;
-        const opt = document.createElement("option");
-        opt.value = cat;
-        opt.textContent = `${cat} — [${count} प्रश्न]`;
-        catSelect.appendChild(opt);
-      });
-
-      if ([...catSelect.options].some(o => o.value === prevVal)) {
-        catSelect.value = prevVal;
+      function getCategoriesForSubject(subject) {
+        if (subject === "Mathematics") {
+          return [MODEL_PAPER_100_LABEL].concat(MATHS_CHAPTERS_15);
+        }
+        return [MODEL_PAPER_100_LABEL, "Chapter 1 - PYQ", "Chapter 2 - PYQ"];
       }
 
-      const selectedCat = catSelect.value;
-      const count = questions.filter(q => q.cls === cls && q.subject === sub && q.category === selectedCat).length;
-      const targetNote = selectedCat === MODEL_PAPER_100_LABEL
-        ? "लक्ष्य: 100 ऑब्जेक्टिव प्रश्न (Bihar Board Model Paper)"
-        : "लक्ष्य: प्रति अध्याय 30–40 PYQ ऑब्जेक्टिव प्रश्न";
-
-      document.getElementById("questionCountInfo").textContent =
-        `${cls} | ${sub} | अभी उपलब्ध: ${count} प्रश्न • ${targetNote}`;
-    }
-
-    function startQuiz() {
-      const cls = document.getElementById("classSelect").value;
-      const sub = document.getElementById("subjectSelect").value;
-      const cat = document.getElementById("testCategorySelect").value;
-
-      currentQuiz = questions.filter(q => q.cls === cls && q.subject === sub && q.category === cat);
-      if (currentQuiz.length === 0) {
-        alert("इस सेक्शन में अभी प्रश्न नहीं जुड़े हैं। Admin Panel से प्रश्न जोड़ें।");
-        return;
+      function loadQuestions() {
+        try {
+          const savedPin = localStorage.getItem("vacc_maths_pin_v2");
+          if (savedPin) ADMIN_PIN = savedPin;
+          const savedQ = localStorage.getItem("vacc_maths_questions_v2");
+          if (savedQ) {
+            const parsed = JSON.parse(savedQ);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              questions = parsed;
+              return;
+            }
+          }
+        } catch (e) {}
+        questions = DEFAULT_QUESTIONS.slice();
       }
 
-      currentIndex = 0;
-      userAnswers = new Array(currentQuiz.length).fill(null);
+      function saveQuestions() {
+        try {
+          localStorage.setItem("vacc_maths_questions_v2", JSON.stringify(questions));
+        } catch (e) {}
+      }
 
-      document.getElementById("homeScreen").classList.add("hidden");
-      document.getElementById("resultScreen").classList.add("hidden");
-      document.getElementById("quizScreen").classList.remove("hidden");
-      document.getElementById("quizHeaderInfo").textContent = `${cls} • ${sub} • ${cat}`;
-      renderQuestion();
-    }
+      function populateAdminCategories() {
+        const subEl = document.getElementById("adminSubject");
+        const catEl = document.getElementById("adminCategory");
+        if (!subEl || !catEl) return;
+        const cats = getCategoriesForSubject(subEl.value);
+        catEl.innerHTML = "";
+        cats.forEach(function (cat) {
+          const opt = document.createElement("option");
+          opt.value = cat;
+          opt.textContent = cat;
+          catEl.appendChild(opt);
+        });
+      }
 
-    function renderQuestion() {
-      const qObj = currentQuiz[currentIndex];
-      document.getElementById("questionCounter").textContent = `प्रश्न ${currentIndex + 1} / ${currentQuiz.length}`;
-      document.getElementById("questionText").textContent = `${currentIndex + 1}. ${qObj.q}`;
+      function refreshTestOptions() {
+        const clsEl = document.getElementById("classSelect");
+        const subEl = document.getElementById("subjectSelect");
+        const catEl = document.getElementById("testCategorySelect");
+        const infoEl = document.getElementById("questionCountInfo");
+        if (!clsEl || !subEl || !catEl || !infoEl) return;
 
-      const list = document.getElementById("optionsList");
-      list.innerHTML = "";
-      const labels = ["A", "B", "C", "D"];
+        const cls = clsEl.value;
+        const sub = subEl.value;
+        const prevCat = catEl.value;
+        const cats = getCategoriesForSubject(sub);
 
-      qObj.options.forEach((opt, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
-        btn.textContent = `(${labels[idx]}) ${opt}`;
-        btn.onclick = () => {
-          userAnswers[currentIndex] = idx;
-          renderQuestion();
-        };
-        list.appendChild(btn);
-      });
+        catEl.innerHTML = "";
+        cats.forEach(function (cat) {
+          const count = questions.filter(function (q) {
+            return q.cls === cls && q.subject === sub && q.category === cat;
+          }).length;
+          const opt = document.createElement("option");
+          opt.value = cat;
+          opt.textContent = cat + " [" + count + " Qs]";
+          catEl.appendChild(opt);
+        });
 
-      document.getElementById("prevBtn").disabled = currentIndex === 0;
-      if (currentIndex === currentQuiz.length - 1) {
-        document.getElementById("nextBtn").classList.add(
+        if (cats.indexOf(prevCat) !== -1) {
+          catEl.value = prevCat;
+        }
+
+        const selectedCat = catEl.value;
+        const count = questions.filter(function (q) {
+          return q.cls === cls && q.subject === sub && q.category === selectedCat;
+        }).length;
+
+        const targetNote = selectedCat === MODEL_PAPER_100_LABEL
+          ? "Lakshya: 100 Objective (Bihar Board Model Paper)"
+          : "Lakshya: 30-40 PYQ Objective per Chapter";
+
+        infoEl.textContent = cls + " | " + sub + " | Uplabdh: " + count + " prashn • " + targetNote;
+      }
+
+      function startQuiz() {
+        const cls = document.getElementById("classSelect").value;
+        const sub = document.getElementById("subjectSelect").value;
+        const cat = document.getElementById("testCategorySelect").value;
+
+        currentQuiz = questions.filter(function (q) {
+          return q.cls === cls && q.subject === sub && q.category === cat;
+        });
+
+        if (currentQuiz.length === 0) {
+          alert("Is section mein abhi prashn nahi jude hain. Admin Panel se prashn joden.");
+          return;
+        }
+
+        currentIndex = 0;
+        userAnswers = new Array(currentQuiz.length).fill(null);
+
+        document.getElementById("homeScreen").classList.add("hidden");
+        document.getElementById("resultScreen").classList.add("hidden");
+        document.getElementById("quizScreen").classList.remove("hidden");
+        document.getElementById("quizHeaderInfo").textContent = cls + " • " + sub + " • " + cat;
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const qObj = currentQuiz[currentIndex];
+        document.getElementById("questionCounter").textCo
