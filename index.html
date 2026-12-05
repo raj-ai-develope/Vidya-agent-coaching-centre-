@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vidya Agent Coaching Centre - Online Test Portal</title>
+  <title>Vidya Agent Coaching Centre - Maths Test & Model Paper</title>
   <style>
     :root {
       --primary: #1e3a8a;
       --primary-light: #2563eb;
-      --accent: #f59e0b;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
@@ -20,7 +19,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
 
-    /* Header */
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
       color: #fff;
@@ -31,7 +29,7 @@
       z-index: 100;
     }
     .header-inner {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -39,24 +37,20 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.3px; }
+    .brand h1 { font-size: 1.2rem; font-weight: 800; }
     .brand p { font-size: 0.82rem; opacity: 0.92; margin-top: 2px; }
     .admin-btn {
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.4);
       color: #fff;
       padding: 8px 14px;
       border-radius: 8px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      font-size: 0.88rem;
-      transition: 0.2s;
+      font-size: 0.86rem;
     }
-    .admin-btn:hover { background: rgba(255,255,255,0.28); }
 
-    /* Container */
-    .container { max-width: 900px; margin: 20px auto; padding: 0 15px; }
-
+    .container { max-width: 920px; margin: 20px auto; padding: 0 15px; }
     .card {
       background: var(--card);
       border-radius: 14px;
@@ -65,13 +59,9 @@
       border: 1px solid var(--border);
       margin-bottom: 18px;
     }
-    .section-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 14px; color: var(--primary); }
-
-    /* Form Controls */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
-
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    .section-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 14px; color: var(--primary); }
+    .field-group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; }
     select, input, textarea {
       width: 100%;
       padding: 11px 12px;
@@ -81,92 +71,74 @@
       background: #fff;
       color: var(--text);
     }
-    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--primary-light); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
 
     .btn {
       display: inline-block;
-      padding: 11px 18px;
+      padding: 11px 16px;
       border: none;
       border-radius: 9px;
       font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
-      text-align: center;
     }
     .btn-primary { background: var(--primary-light); color: #fff; width: 100%; }
-    .btn-primary:hover { background: var(--primary); }
-    .btn-success { background: var(--success); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; width: 100%; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text); }
 
-    /* Quiz View */
+    .status-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
     .quiz-meta {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       background: #eff6ff;
       padding: 10px 14px;
       border-radius: 9px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--primary);
       flex-wrap: wrap;
       gap: 8px;
     }
-    .question-box { margin-bottom: 18px; }
-    .question-text { font-size: 1.08rem; font-weight: 700; line-height: 1.5; margin-bottom: 14px; }
-
+    .question-text { font-size: 1.06rem; font-weight: 700; line-height: 1.5; margin-bottom: 14px; }
     .options-list { display: flex; flex-direction: column; gap: 10px; }
     .option-btn {
       text-align: left;
-      padding: 12px 15px;
+      padding: 12px 14px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
       background: #fff;
       cursor: pointer;
       font-size: 0.95rem;
-      transition: 0.15s;
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
-    .option-btn:hover { border-color: var(--primary-light); background: #f8fafc; }
-    .option-btn.selected { border-color: var(--primary-light); background: #dbeafe; font-weight: 600; }
-
-    .quiz-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; }
+    .option-btn.selected { border-color: var(--primary-light); background: #dbeafe; font-weight: 700; }
+    .quiz-nav { display: flex; gap: 10px; margin-top: 18px; }
     .quiz-nav .btn { flex: 1; }
 
-    /* Result View */
     .score-banner {
       text-align: center;
-      padding: 20px;
-      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      padding: 18px;
+      background: #eff6ff;
       border-radius: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    .score-big { font-size: 2.2rem; font-weight: 800; color: var(--primary); }
-    .review-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
+    .score-big { font-size: 2rem; font-weight: 800; color: var(--primary); }
+    .review-item { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
     .review-item.correct { border-left: 5px solid var(--success); }
     .review-item.wrong { border-left: 5px solid var(--danger); }
-    .badge {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .badge-ok { background: #dcfce7; color: var(--success); }
-    .badge-no { background: #fee2e2; color: var(--danger); }
 
-    /* Modal / Admin */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -174,14 +146,13 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 15px;
+      padding: 14px;
       z-index: 200;
-      overflow-y: auto;
     }
     .modal-box {
       background: #fff;
       width: 100%;
-      max-width: 650px;
+      max-width: 660px;
       border-radius: 14px;
       padding: 20px;
       max-height: 90vh;
@@ -196,24 +167,13 @@
       padding-bottom: 10px;
     }
     .hidden { display: none !important; }
-    .info-note {
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: #92400e;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      margin-bottom: 14px;
-      line-height: 1.45;
-    }
     .q-list-item {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
       gap: 10px;
-      padding: 10px;
+      padding: 9px;
       border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
   </style>
 </head>
@@ -222,82 +182,88 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <h1>🎓 Vidya Agent Coaching Centre</h1>
-        <p>Director: Raj Sir (Raj Kumar Chaurasia) • Online Practice Test</p>
+        <h1>Vidya Agent Coaching Centre</h1>
+        <p>Director: Raj Sir (Raj Kumar Chaurasia) • Maths PYQ & Model Paper Test</p>
       </div>
-      <button class="admin-btn" onclick="openAdminModal()">🔒 Admin Panel</button>
+      <button class="admin-btn" onclick="openAdminModal()">Admin Panel</button>
     </div>
   </header>
 
   <div class="container">
-    <!-- Home / Selection Screen -->
+    <!-- Home Screen: Name -> Class -> Subject (Maths Top) -> Test Mode -->
     <div id="homeScreen" class="card">
-      <div class="section-title">अपना टेस्ट चुनें (Select Class & Subject)</div>
-      <div class="grid-2">
-        <div>
-          <label for="studentName">विद्यार्थी का नाम (Student Name)</label>
-          <input type="text" id="studentName" placeholder="अपना नाम लिखें..." />
-        </div>
-        <div>
-          <label for="classSelect">कक्षा चुनें (Select Class)</label>
-          <select id="classSelect" onchange="updateSubjectDropdown()">
-            <option value="Class 10">Class 10th (दसवीं)</option>
-            <option value="Class 9">Class 9th (नौवीं)</option>
-            <option value="Class 12">Class 12th (बारहवीं)</option>
-            <option value="Class 11">Class 11th (ग्यारहवीं)</option>
-            <option value="Class 8">Class 8th (आठवीं)</option>
-            <option value="Class 7">Class 7th (सातवीं)</option>
-            <option value="Class 6">Class 6th (छठी)</option>
-            <option value="Class 5">Class 5th (पांचवीं)</option>
-            <option value="Class 4">Class 4th (चौथी)</option>
-            <option value="Class 3">Class 3rd (तीसरी)</option>
-            <option value="Class 2">Class 2nd (दूसरी)</option>
-            <option value="Class 1">Class 1st (पहली)</option>
-          </select>
-        </div>
+      <div class="section-title">टेस्ट विवरण चुनें</div>
+
+      <div class="field-group">
+        <label for="studentName">1. विद्यार्थी का नाम (Student Name)</label>
+        <input type="text" id="studentName" placeholder="अपना नाम लिखें..." />
       </div>
 
-      <div style="margin-top: 14px;">
-        <label for="subjectSelect">विषय चुनें (Select Subject)</label>
-        <select id="subjectSelect"></select>
+      <div class="field-group">
+        <label for="classSelect">2. कक्षा चुनें (Select Class)</label>
+        <select id="classSelect" onchange="refreshTestOptions()">
+          <option value="Class 10">Class 10th</option>
+          <option value="Class 9">Class 9th</option>
+          <option value="Class 12">Class 12th</option>
+          <option value="Class 11">Class 11th</option>
+          <option value="Class 8">Class 8th</option>
+          <option value="Class 7">Class 7th</option>
+          <option value="Class 6">Class 6th</option>
+          <option value="Class 5">Class 5th</option>
+          <option value="Class 4">Class 4th</option>
+          <option value="Class 3">Class 3rd</option>
+          <option value="Class 2">Class 2nd</option>
+          <option value="Class 1">Class 1st</option>
+        </select>
       </div>
 
-      <div id="availableCountText" style="margin: 12px 0; font-size: 0.9rem; color: var(--muted); font-weight: 600;"></div>
+      <div class="field-group">
+        <label for="subjectSelect">3. विषय चुनें (Mathematics सबसे ऊपर)</label>
+        <select id="subjectSelect" onchange="refreshTestOptions()">
+          <option value="Mathematics">Mathematics (गणित)</option>
+          <option value="Science">Science (विज्ञान)</option>
+          <option value="Social Science">Social Science (सामाजिक विज्ञान)</option>
+          <option value="Hindi">Hindi (हिंदी)</option>
+          <option value="English">English (अंग्रेज़ी)</option>
+          <option value="Sanskrit">Sanskrit (संस्कृत)</option>
+        </select>
+      </div>
 
-      <button class="btn btn-primary" onclick="startQuiz()">टेस्ट शुरू करें (Start Test) 🚀</button>
+      <div class="field-group">
+        <label for="testCategorySelect">4. टेस्ट का प्रकार चुनें (Chapter PYQ या Bihar Board 100 Model Paper)</label>
+        <select id="testCategorySelect" onchange="refreshTestOptions()"></select>
+      </div>
+
+      <div id="questionCountInfo" class="status-box"></div>
+
+      <button class="btn btn-primary" onclick="startQuiz()">टेस्ट शुरू करें (Start Test)</button>
     </div>
 
     <!-- Quiz Screen -->
     <div id="quizScreen" class="card hidden">
       <div class="quiz-meta">
-        <span id="quizHeaderInfo">Class 10 • Science</span>
-        <span id="questionCounter">प्रश्न 1 / 5</span>
+        <span id="quizHeaderInfo"></span>
+        <span id="questionCounter"></span>
       </div>
-
-      <div class="question-box">
-        <div class="question-text" id="questionText"></div>
-        <div class="options-list" id="optionsList"></div>
-      </div>
-
+      <div class="question-text" id="questionText"></div>
+      <div class="options-list" id="optionsList"></div>
       <div class="quiz-nav">
-        <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()">⬅ पिछला</button>
-        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">अगला ➡</button>
-        <button class="btn btn-success hidden" id="submitBtn" onclick="submitQuiz()">टेस्ट सबमिट करें ✅</button>
+        <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()">पिछला</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">अगला</button>
+        <button class="btn btn-success hidden" id="submitBtn" onclick="submitQuiz()">सबमिट करें</button>
       </div>
     </div>
 
     <!-- Result Screen -->
     <div id="resultScreen" class="card hidden">
       <div class="score-banner">
-        <div id="resultStudentInfo" style="font-weight: 700; margin-bottom: 6px;"></div>
-        <div class="score-big" id="scoreDisplay">0 / 0</div>
-        <div id="percentageDisplay" style="font-size: 1rem; margin-top: 4px; font-weight: 600;"></div>
+        <div id="resultStudentInfo" style="font-weight:700; margin-bottom:6px;"></div>
+        <div class="score-big" id="scoreDisplay"></div>
+        <div id="percentageDisplay" style="font-weight:600; margin-top:4px;"></div>
       </div>
-
-      <div class="section-title">उत्तर समीक्षा (Answer Review)</div>
+      <div class="section-title">उत्तर समीक्षा</div>
       <div id="reviewContainer"></div>
-
-      <button class="btn btn-primary" style="margin-top: 14px;" onclick="goHome()">दूसरा टेस्ट दें 🔄</button>
+      <button class="btn btn-primary" style="margin-top:14px;" onclick="goHome()">होम पर जाएं</button>
     </div>
   </div>
 
@@ -305,30 +271,24 @@
   <div id="adminModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 style="color: var(--primary);">🔐 Admin Panel - Raj Sir</h3>
-        <button class="btn btn-outline" style="padding: 5px 10px;" onclick="closeAdminModal()">✕</button>
+        <h3>Admin Panel - Raj Sir</h3>
+        <button class="btn btn-outline" style="padding:4px 10px;" onclick="closeAdminModal()">✕</button>
       </div>
 
-      <!-- PIN Lock View -->
       <div id="adminLockView">
         <label for="adminPinInput">Admin PIN दर्ज करें (Default: 1234)</label>
         <input type="password" id="adminPinInput" placeholder="PIN डालें..." />
-        <button class="btn btn-primary" style="margin-top: 12px;" onclick="unlockAdmin()">Unlock Admin Panel</button>
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="unlockAdmin()">Unlock</button>
       </div>
 
-      <!-- Admin Dashboard View -->
       <div id="adminDashboardView" class="hidden">
-        <div class="info-note">
-          <strong>सभी बच्चों के मोबाइल में Live करने का तरीका:</strong><br>
-          1. नीचे फॉर्म से नए सवाल जोड़ें।<br>
-          2. <strong>"📋 Live करने के लिए पूरा HTML कोड कॉपी करें"</strong> बटन दबाएं।<br>
-          3. GitHub में <code>index.html</code> एडिट करके पूरा कोड पेस्ट करें और Commit कर दें। 1–2 मिनट में सबके फोन में लाइव हो जाएगा!
+        <div class="status-box">
+          नया प्रश्न जोड़ने के बाद <strong>"पूरा HTML कोड कॉपी करें"</strong> दबाएं और GitHub की <code>index.html</code> में पेस्ट करके Commit करें, ताकि सभी बच्चों के मोबाइल में लाइव हो जाए।
         </div>
 
-        <div class="section-title">नया प्रश्न जोड़ें (Add New Question)</div>
         <div class="grid-2">
-          <div>
-            <label>Class चुनें</label>
+          <div class="field-group">
+            <label>कक्षा</label>
             <select id="adminClass">
               <option value="Class 10">Class 10</option>
               <option value="Class 9">Class 9</option>
@@ -336,55 +296,41 @@
               <option value="Class 11">Class 11</option>
               <option value="Class 8">Class 8</option>
               <option value="Class 7">Class 7</option>
-              <option value="Class 6">Class 6</option>
-              <option value="Class 5">Class 5</option>
-              <option value="Class 4">Class 4</option>
-              <option value="Class 3">Class 3</option>
-              <option value="Class 2">Class 2</option>
-              <option value="Class 1">Class 1</option>
             </select>
           </div>
-          <div>
-            <label>Subject (विषय)</label>
+          <div class="field-group">
+            <label>विषय</label>
             <select id="adminSubject">
-              <option value="Science">Science (विज्ञान)</option>
-              <option value="Mathematics">Mathematics (गणित)</option>
-              <option value="Social Science">Social Science (सामाजिक विज्ञान)</option>
-              <option value="Hindi">Hindi (हिंदी)</option>
-              <option value="English">English (अंग्रेज़ी)</option>
-              <option value="Sanskrit">Sanskrit (संस्कृत)</option>
-              <option value="General Knowledge">General Knowledge</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Science">Science</option>
+              <option value="Social Science">Social Science</option>
+              <option value="Hindi">Hindi</option>
+              <option value="English">English</option>
+              <option value="Sanskrit">Sanskrit</option>
             </select>
           </div>
         </div>
 
-        <div style="margin-top: 10px;">
-          <label>प्रश्न लिखें (Question)</label>
-          <textarea id="adminQuestion" rows="2" placeholder="यहाँ प्रश्न लिखें..."></textarea>
+        <div class="field-group">
+          <label>टेस्ट सेक्शन (Chapter 1–15 PYQ या Bihar Board Model Paper - 100 Qs)</label>
+          <select id="adminCategory"></select>
         </div>
 
-        <div class="grid-2" style="margin-top: 10px;">
-          <div>
-            <label>Option A</label>
-            <input type="text" id="optA" placeholder="विकल्प A" />
-          </div>
-          <div>
-            <label>Option B</label>
-            <input type="text" id="optB" placeholder="विकल्प B" />
-          </div>
-          <div>
-            <label>Option C</label>
-            <input type="text" id="optC" placeholder="विकल्प C" />
-          </div>
-          <div>
-            <label>Option D</label>
-            <input type="text" id="optD" placeholder="विकल्प D" />
-          </div>
+        <div class="field-group">
+          <label>प्रश्न (Question)</label>
+          <textarea id="adminQuestion" rows="2" placeholder="प्रश्न लिखें..."></textarea>
         </div>
 
-        <div class="grid-2" style="margin-top: 10px;">
-          <div>
-            <label>सही उत्तर (Correct Option)</label>
+        <div class="grid-2">
+          <div class="field-group"><label>Option A</label><input type="text" id="optA" /></div>
+          <div class="field-group"><label>Option B</label><input type="text" id="optB" /></div>
+          <div class="field-group"><label>Option C</label><input type="text" id="optC" /></div>
+          <div class="field-group"><label>Option D</label><input type="text" id="optD" /></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label>सही उत्तर</label>
             <select id="correctOpt">
               <option value="0">Option A</option>
               <option value="1">Option B</option>
@@ -392,186 +338,193 @@
               <option value="3">Option D</option>
             </select>
           </div>
-          <div>
-            <label>व्याख्या / नोट (Optional Explanation)</label>
-            <input type="text" id="optExp" placeholder="सही उत्तर क्यों है..." />
+          <div class="field-group">
+            <label>व्याख्या (वैकल्पिक)</label>
+            <input type="text" id="optExp" />
           </div>
         </div>
 
-        <button class="btn btn-success" style="width: 100%; margin-top: 14px;" onclick="addQuestion()">+ प्रश्न जोड़ें (Add Question)</button>
+        <button class="btn btn-success" onclick="addQuestion()">+ प्रश्न जोड़ें</button>
 
-        <hr style="margin: 18px 0; border: none; border-top: 1px solid var(--border);" />
+        <hr style="margin:16px 0; border:none; border-top:1px solid var(--border);" />
 
-        <button class="btn btn-primary" onclick="exportFullHtml()">📋 Live करने के लिए पूरा HTML कोड कॉपी करें</button>
-        <p id="copyStatus" style="color: var(--success); font-weight: 700; font-size: 0.88rem; margin-top: 8px; text-align: center;"></p>
+        <button class="btn btn-primary" onclick="exportFullHtml()">📋 पूरा HTML कोड कॉपी करें (Live करने के लिए)</button>
+        <p id="copyStatus" style="color:var(--success); font-weight:700; font-size:0.86rem; margin-top:8px; text-align:center;"></p>
 
-        <div class="section-title" style="margin-top: 18px;">मौजूदा प्रश्न सूची (<span id="totalQCount">0</span>)</div>
-        <div id="adminQuestionList" style="max-height: 220px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px;"></div>
-
-        <div style="margin-top: 16px; display: flex; gap: 10px;">
-          <input type="text" id="newPinInput" placeholder="नया Admin PIN बदलें..." />
-          <button class="btn btn-outline" onclick="changePin()">PIN बदलें</button>
-        </div>
+        <div class="section-title" style="margin-top:16px;">मौजूदा प्रश्न (<span id="totalQCount">0</span>)</div>
+        <div id="adminQuestionList" style="max-height:200px; overflow-y:auto; border:1px solid var(--border); border-radius:8px;"></div>
       </div>
     </div>
   </div>
 
   <script id="appDataScript">
-    // Admin PIN (Default: 1234)
     let ADMIN_PIN = "1234";
 
-    // Default Questions Database (Class 10th All Main Subjects + Sample for Others)
+    const MATHS_CHAPTERS_15 = [
+      "Chapter 1: वास्तविक संख्याएँ (Real Numbers) - PYQ (30-40 Qs)",
+      "Chapter 2: बहुपद (Polynomials) - PYQ (30-40 Qs)",
+      "Chapter 3: दो चर वाले रैखिक समीकरण युग्म - PYQ (30-40 Qs)",
+      "Chapter 4: द्विघात समीकरण (Quadratic Equations) - PYQ (30-40 Qs)",
+      "Chapter 5: समांतर श्रेढ़ियाँ (Arithmetic Progressions) - PYQ (30-40 Qs)",
+      "Chapter 6: त्रिभुज (Triangles) - PYQ (30-40 Qs)",
+      "Chapter 7: निर्देशांक ज्यामिति (Coordinate Geometry) - PYQ (30-40 Qs)",
+      "Chapter 8: त्रिकोणमिति का परिचय (Introduction to Trigonometry) - PYQ (30-40 Qs)",
+      "Chapter 9: त्रिकोणमिति के कुछ अनुप्रयोग - PYQ (30-40 Qs)",
+      "Chapter 10: वृत्त (Circles) - PYQ (30-40 Qs)",
+      "Chapter 11: रचनाएँ / संबंधित क्षेत्र (Constructions & Areas) - PYQ (30-40 Qs)",
+      "Chapter 12: वृत्तों से संबंधित क्षेत्रफल - PYQ (30-40 Qs)",
+      "Chapter 13: पृष्ठीय क्षेत्रफल और आयतन - PYQ (30-40 Qs)",
+      "Chapter 14: सांख्यिकी (Statistics) - PYQ (30-40 Qs)",
+      "Chapter 15: प्रायिकता (Probability) - PYQ (30-40 Qs)"
+    ];
+
+    const MODEL_PAPER_100_LABEL = "Bihar Board Model Paper (100 Objectives)";
+
+    // Starter questions across chapters + Model Paper 100 slot
     const DEFAULT_QUESTIONS = [
-      // Class 10 - Science
       {
-        id: 1,
-        cls: "Class 10",
-        subject: "Science",
-        q: "प्रकाश के परावर्तन के कितने नियम हैं?",
-        options: ["1", "2", "3", "4"],
-        answer: 1,
-        exp: "प्रकाश के परावर्तन के दो मुख्य नियम होते हैं।"
-      },
-      {
-        id: 2,
-        cls: "Class 10",
-        subject: "Science",
-        q: "विद्युत धारा का SI मात्रक क्या होता है?",
-        options: ["वोल्ट (Volt)", "ओम (Ohm)", "एम्पियर (Ampere)", "वाट (Watt)"],
-        answer: 2,
-        exp: "विद्युत धारा का SI मात्रक एम्पियर (A) है।"
-      },
-      {
-        id: 3,
-        cls: "Class 10",
-        subject: "Science",
-        q: "शुद्ध जल का pH मान कितना होता है?",
-        options: ["0", "7", "14", "5"],
-        answer: 1,
-        exp: "शुद्ध जल उदासीन होता है, इसलिए इसका pH मान 7 होता है।"
-      },
-      // Class 10 - Mathematics
-      {
-        id: 4,
+        id: 101,
         cls: "Class 10",
         subject: "Mathematics",
-        q: "यदि द्विघात समीकरण ax² + bx + c = 0 के मूल समान हों, तो विवेचक (D) का मान क्या होगा?",
-        options: ["D > 0", "D < 0", "D = 0", "D = 1"],
+        category: MATHS_CHAPTERS_15[0],
+        q: "निम्नलिखित में कौन अपरिमेय संख्या है?",
+        options: ["√9", "√16", "√5", "√25"],
         answer: 2,
-        exp: "समान और वास्तविक मूलों के लिए विवेचक D = b² - 4ac = 0 होता है।"
+        exp: "√5 का वर्गमूल पूर्ण संख्या नहीं है, इसलिए यह अपरिमेय संख्या है।"
       },
       {
-        id: 5,
+        id: 102,
         cls: "Class 10",
         subject: "Mathematics",
-        q: "sin 90° का मान कितना होता है?",
-        options: ["0", "1/2", "1", "√3/2"],
-        answer: 2,
-        exp: "त्रिकोणमिति सारणी के अनुसार sin 90° = 1 होता है।"
-      },
-      // Class 10 - Social Science
-      {
-        id: 6,
-        cls: "Class 10",
-        subject: "Social Science",
-        q: "यंग इटली (Young Italy) की स्थापना किसने की थी?",
-        options: ["गैरीबाल्डी", "मेजिनी", "बिस्मार्क", "कावूर"],
-        answer: 1,
-        exp: "ज्युसेपे मेजिनी ने 1831 में यंग इटली की स्थापना की थी।"
-      },
-      {
-        id: 7,
-        cls: "Class 10",
-        subject: "Social Science",
-        q: "भारत में वित्तीय वर्ष (Financial Year) कब से कब तक होता है?",
-        options: ["1 जनवरी से 31 दिसंबर", "1 अप्रैल से 31 मार्च", "1 जुलाई से 30 जून", "1 मई से 30 अप्रैल"],
-        answer: 1,
-        exp: "भारत में वित्तीय वर्ष 1 अप्रैल से शुरू होकर 31 मार्च को समाप्त होता है।"
-      },
-      // Class 10 - Hindi
-      {
-        id: 8,
-        cls: "Class 10",
-        subject: "Hindi",
-        q: "'श्रम विभाजन और जाति प्रथा' पाठ के लेखक कौन हैं?",
-        options: ["महात्मा गांधी", "भीमराव अंबेडकर", "हजारी प्रसाद द्विवेदी", "अमरकांत"],
-        answer: 1,
-        exp: "यह निबंध बाबा साहेब भीमराव अंबेडकर द्वारा लिखा गया है।"
-      },
-      // Class 10 - English
-      {
-        id: 9,
-        cls: "Class 10",
-        subject: "English",
-        q: "Who is the author of 'The Pace for Living'?",
-        options: ["R.C. Hutchinson", "Mahadevi Verma", "Leo Tolstoy", "Premchand"],
+        category: MATHS_CHAPTERS_15[3],
+        q: "द्विघात समीकरण x² - 5x + 6 = 0 के मूल क्या होंगे?",
+        options: ["2, 3", "-2, -3", "1, 6", "-1, -6"],
         answer: 0,
-        exp: "'The Pace for Living' is written by R.C. Hutchinson."
+        exp: "(x - 2)(x - 3) = 0 से मूल 2 और 3 प्राप्त होते हैं।"
       },
-      // Class 10 - Sanskrit
       {
-        id: 10,
+        id: 103,
         cls: "Class 10",
-        subject: "Sanskrit",
-        q: "'मंगलम्' पाठ में कुल कितने मंत्र संकलित हैं?",
-        options: ["3", "4", "5", "7"],
-        answer: 2,
-        exp: "मंगलम् पाठ में उपनिषदों से लिए गए 5 मंत्र संकलित हैं।"
-      },
-      // Class 9 Sample
-      {
-        id: 11,
-        cls: "Class 9",
-        subject: "Science",
-        q: "कोशिका की खोज किसने की थी?",
-        options: ["रॉबर्ट हुक", "रॉबर्ट ब्राउन", "न्यूटन", "डार्विन"],
-        answer: 0,
-        exp: "1665 में रॉबर्ट हुक ने कोशिका की खोज की थी।"
+        subject: "Mathematics",
+        category: MODEL_PAPER_100_LABEL,
+        q: "[Model Paper Q1] यदि α और β द्विघात बहुपद x² + 7x + 10 के शून्यक हों, तो (α + β) का मान क्या होगा?",
+        options: ["7", "-7", "10", "-10"],
+        answer: 1,
+        exp: "शून्यकों का योग α + β = -b/a = -7/1 = -7 होता है।"
       }
     ];
   </script>
 
   <script>
-    const ALL_SUBJECTS = [
-      "Science",
-      "Mathematics",
-      "Social Science",
-      "Hindi",
-      "English",
-      "Sanskrit",
-      "General Knowledge"
-    ];
-
     let questions = [];
     let currentQuiz = [];
     let currentIndex = 0;
     let userAnswers = [];
 
-    // Load data from localStorage or DEFAULT_QUESTIONS
-    function initData() {
-      const savedQ = localStorage.getItem("vacc_questions_v1");
-      const savedPin = localStorage.getItem("vacc_pin_v1");
+    function getCategoriesForSubject(subject) {
+      if (subject === "Mathematics") {
+        return [MODEL_PAPER_100_LABEL, ...MATHS_CHAPTERS_15];
+      }
+      return [MODEL_PAPER_100_LABEL, "Chapter 1 - PYQ", "Chapter 2 - PYQ"];
+    }
+
+    function initApp() {
+      const savedQ = localStorage.getItem("vacc_maths_questions_v1");
+      const savedPin = localStorage.getItem("vacc_maths_pin_v1");
       if (savedPin) ADMIN_PIN = savedPin;
       if (savedQ) {
-        try {
-          questions = JSON.parse(savedQ);
-        } catch (e) {
-          questions = [...DEFAULT_QUESTIONS];
-        }
+        try { questions = JSON.parse(savedQ); } catch (e) { questions = [...DEFAULT_QUESTIONS]; }
       } else {
         questions = [...DEFAULT_QUESTIONS];
       }
-      updateSubjectDropdown();
+      populateAdminCategories();
+      refreshTestOptions();
     }
 
-    function saveData() {
-      localStorage.setItem("vacc_questions_v1", JSON.stringify(questions));
+    function populateAdminCategories() {
+      const sub = document.getElementById("adminSubject").value;
+      const sel = document.getElementById("adminCategory");
+      sel.innerHTML = "";
+      getCategoriesForSubject(sub).forEach(cat => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        sel.appendChild(opt);
+      });
     }
 
-    function updateSubjectDropdown() {
-      const selectedClass = document.getElementById("classSelect").value;
-      const subjectSelect = document.getElementById("subjectSelect");
-      subjectSelect.innerHTML = "";
+    document.getElementById("adminSubject").addEventListener("change", populateAdminCategories);
 
-      ALL_SUBJECTS.forEach(sub => {
-   
+    function refreshTestOptions() {
+      const cls = document.getElementById("classSelect").value;
+      const sub = document.getElementById("subjectSelect").value;
+      const catSelect = document.getElementById("testCategorySelect");
+      const prevVal = catSelect.value;
+
+      catSelect.innerHTML = "";
+      getCategoriesForSubject(sub).forEach(cat => {
+        const count = questions.filter(q => q.cls === cls && q.subject === sub && q.category === cat).length;
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = `${cat} — [${count} प्रश्न]`;
+        catSelect.appendChild(opt);
+      });
+
+      if ([...catSelect.options].some(o => o.value === prevVal)) {
+        catSelect.value = prevVal;
+      }
+
+      const selectedCat = catSelect.value;
+      const count = questions.filter(q => q.cls === cls && q.subject === sub && q.category === selectedCat).length;
+      const targetNote = selectedCat === MODEL_PAPER_100_LABEL
+        ? "लक्ष्य: 100 ऑब्जेक्टिव प्रश्न (Bihar Board Model Paper)"
+        : "लक्ष्य: प्रति अध्याय 30–40 PYQ ऑब्जेक्टिव प्रश्न";
+
+      document.getElementById("questionCountInfo").textContent =
+        `${cls} | ${sub} | अभी उपलब्ध: ${count} प्रश्न • ${targetNote}`;
+    }
+
+    function startQuiz() {
+      const cls = document.getElementById("classSelect").value;
+      const sub = document.getElementById("subjectSelect").value;
+      const cat = document.getElementById("testCategorySelect").value;
+
+      currentQuiz = questions.filter(q => q.cls === cls && q.subject === sub && q.category === cat);
+      if (currentQuiz.length === 0) {
+        alert("इस सेक्शन में अभी प्रश्न नहीं जुड़े हैं। Admin Panel से प्रश्न जोड़ें।");
+        return;
+      }
+
+      currentIndex = 0;
+      userAnswers = new Array(currentQuiz.length).fill(null);
+
+      document.getElementById("homeScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("quizScreen").classList.remove("hidden");
+      document.getElementById("quizHeaderInfo").textContent = `${cls} • ${sub} • ${cat}`;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const qObj = currentQuiz[currentIndex];
+      document.getElementById("questionCounter").textContent = `प्रश्न ${currentIndex + 1} / ${currentQuiz.length}`;
+      document.getElementById("questionText").textContent = `${currentIndex + 1}. ${qObj.q}`;
+
+      const list = document.getElementById("optionsList");
+      list.innerHTML = "";
+      const labels = ["A", "B", "C", "D"];
+
+      qObj.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
+        btn.textContent = `(${labels[idx]}) ${opt}`;
+        btn.onclick = () => {
+          userAnswers[currentIndex] = idx;
+          renderQuestion();
+        };
+        list.appendChild(btn);
+      });
+
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      if (currentIndex === currentQuiz.length - 1) {
+        document.getElementById("nextBtn").classList.add(
